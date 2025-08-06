@@ -1,16 +1,16 @@
-import { Ionicons } from '@expo/vector-icons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import React, { useState, useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import React, { useEffect, useState } from 'react';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Telas
-import DashboardScreen from './src/screens/DashboardScreen';
 import LoginScreen from './src/screens/LoginScreen';
-import ProfileScreen from './src/screens/ProfileScreen';
-import RobotDetailScreen from './src/screens/RobotDetailScreen';
+import DashboardScreen from './src/screens/DashboardScreen';
 import RobotListScreen from './src/screens/RobotListScreen';
+import RobotDetailScreen from './src/screens/RobotDetailScreen';
+import ProfileScreen from './src/screens/ProfileScreen';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -105,15 +105,15 @@ export default function App() {
       <NavigationContainer>
         <Stack.Navigator>
           {userToken == null ? (
-            <Stack.Screen
-              name="Login"
-              component={LoginScreen}
+            <Stack.Screen 
+              name="Login" 
+              component={LoginScreen} 
               options={{ headerShown: false }}
             />
           ) : (
-            <Stack.Screen
-              name="Main"
-              component={MainTabNavigator}
+            <Stack.Screen 
+              name="Main" 
+              component={MainTabNavigator} 
               options={{ headerShown: false }}
             />
           )}
